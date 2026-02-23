@@ -1,0 +1,62 @@
+/*
+ * Root build — uses Gradle Version Catalog + BOMs (platform)
+ * Applies common Java/Lombok/testing conventions. Spring Boot plugins are applied per-module.
+ */
+
+plugins {
+    alias(libs.plugins.spotless) apply false
+    alias(libs.plugins.spring.boot) apply false
+    alias(libs.plugins.flyway) apply false
+}
+
+allprojects {
+    group = 'com.xrs.parking.gateway'
+    version = '0.1.0-SNAPSHOT'
+
+    repositories {
+        mavenCentral()
+    }
+}
+
+subprojects {
+    apply plugin: 'java'
+
+    java {
+        toolchain { languageVersion = JavaLanguageVersion.of(libs.versions.java.get() as int) }
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+        options.release = libs.versions.java.get() as int
+    }
+
+    // Style
+    apply plugin: 'com.diffplug.spotless'
+    spotless {
+        enforceCheck = false  // Disable check during normal builds
+        java {
+            target 'src/*/java/**/*.java'
+            googleJavaFormat('1.24.0')
+            trimTrailingWhitespace()
+            endWithNewline()
+        }
+    }
+
+
+    // Tests
+    tasks.withType(Test).configureEach {
+        useJUnitPlatform()
+        jvmArgs += ['-XX:+UseZGC']
+    }
+
+    dependencies {
+        // Lombok across modules
+        compileOnly(libs.lombok)
+        annotationProcessor(libs.lombok)
+        testCompileOnly(libs.lombok)
+        testAnnotationProcessor(libs.lombok)
+
+        // JUnit API (version via BOM if present in module; else pulls latest)
+        testImplementation(libs.junit.jupiter)
+    }
+}

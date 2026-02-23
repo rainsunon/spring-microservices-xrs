@@ -1,0 +1,3 @@
+mutation TransactionDelete($id: ID!, $version: Long!) {
+    deleteTransaction(id: $id, version: $version)
+}

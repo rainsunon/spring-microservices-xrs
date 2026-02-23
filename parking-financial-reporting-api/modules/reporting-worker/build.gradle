@@ -1,0 +1,78 @@
+/*
+ * reporting-worker
+ * - SQS-driven exporter (Snowflake -> CSV(.gz) -> S3 multipart)
+ * - Updates job state in Postgres
+ * - Optional ClickHouse DDL migrations (run via CI using Flyway plugin)
+ * Uses Gradle platforms for BOMs; NO io.spring.dependency-management.
+ */
+
+plugins {
+    alias(libs.plugins.spring.boot)
+    alias(libs.plugins.spotless)
+    alias(libs.plugins.flyway)
+    id 'java'
+}
+
+dependencies {
+    // Import BOMs
+    implementation platform(libs.springboot)
+    implementation platform(libs.jackson)
+    implementation platform(libs.opentelemetry)
+    implementation platform(libs.testcontainers)
+    implementation platform(libs.aws)
+
+    // Spring Boot starters
+    implementation(libs.spring.boot.starter)
+    implementation(libs.spring.boot.starter.batch)
+    implementation(libs.spring.boot.starter.jdbc)
+    implementation(libs.spring.boot.starter.actuator)
+    implementation(libs.spring.boot.starter.cache)
+    implementation(libs.spring.boot.starter.data.redis)
+
+    // Spring Boot JSON support (provides Jackson)
+    implementation('org.springframework.boot:spring-boot-starter-json')
+
+    // Job DB
+    runtimeOnly(libs.postgresql)
+
+    // Snowflake JDBC (explicit version from catalog)
+    implementation(libs.snowflake.jdbc)
+
+    // Optional ClickHouse JDBC for analytics DDL/tests
+    implementation(libs.clickhouse.jdbc)
+
+    // AWS S3/SQS
+    implementation(libs.aws.s3)
+    implementation(libs.aws.sqs)
+    implementation(libs.aws.netty.nio.client)
+
+    // OpenTelemetry
+    implementation(libs.otel.otlp)
+
+    // Testing
+    testImplementation(libs.spring.boot.starter.test)
+    testImplementation(libs.tcjunit)
+    testImplementation(libs.tcpostgresql)
+    testImplementation(libs.tclocalstack)
+    testImplementation(libs.tcclickhouse)
+}
+
+/*
+ * Copy ClickHouse DDL into classpath (usually CI runs Flyway externally).
+ */
+tasks.register('copyClickHouseMigrations', Copy) {
+    from("$rootDir/sql/clickhouse/ddl")
+    into("$projectDir/src/main/resources/db/migration/clickhouse")
+}
+tasks.named('processResources') { dependsOn 'copyClickHouseMigrations' }
+
+/*
+ * Run ClickHouse migrations in CI if needed:
+ *   ./gradlew :reporting-worker:flywayMigrate \
+ *     -Dflyway.url=jdbc:clickhouse://localhost:8123/default \
+ *     -Dflyway.user=default -Dflyway.password=
+ */
+flyway {
+    locations = ["filesystem:$rootDir/sql/clickhouse/ddl"]
+    connectRetries = 10
+}

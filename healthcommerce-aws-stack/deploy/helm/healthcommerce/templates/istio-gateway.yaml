@@ -1,0 +1,43 @@
+{{- if .Values.istio.enabled }}
+apiVersion: networking.istio.io/v1beta1
+kind: Gateway
+metadata:
+  name: healthcommerce-gateway
+spec:
+  selector:
+    istio: ingress
+  servers:
+    - port:
+        number: 80
+        name: http
+        protocol: HTTP
+      hosts:
+{{- range .Values.istio.gateway.hosts }}
+        - {{ . | quote }}
+{{- end }}
+---
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: healthcommerce-gateway
+spec:
+  hosts:
+{{- range .Values.istio.gateway.hosts }}
+    - {{ . | quote }}
+{{- end }}
+  gateways:
+    - healthcommerce-gateway
+  http:
+    - route:
+        - destination:
+            host: {{ .Values.istio.gateway.serviceName }}
+            port:
+              number: {{- $svcPort := 80 -}}
+{{- range .Values.services }}
+{{- if eq .name $.Values.istio.gateway.serviceName }}
+{{- $svcPort = .port -}}
+{{- end }}
+{{- end }}
+              number: {{ $svcPort }}
+{{- end }}
+

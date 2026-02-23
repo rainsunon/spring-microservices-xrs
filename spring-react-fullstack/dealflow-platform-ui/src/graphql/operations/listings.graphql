@@ -1,0 +1,28 @@
+query Listings($workspaceId: UUID!, $filter: ListingFilterInputInput, $page: Int!, $size: Int!) {
+  listings(workspaceId: $workspaceId, filter: $filter, page: $page, size: $size) {
+    items {
+      ...ListingFields
+    }
+    pageInfo { ...PageInfoFields }
+  }
+}
+
+mutation CreateListing($input: CreateListingInputInput!) {
+  createListing(input: $input) {
+    ...ListingFields
+  }
+}
+
+mutation UpdateListing($input: UpdateListingInputInput!) {
+  updateListing(input: $input) {
+    ...ListingFields
+  }
+}
+
+mutation PublishListing($input: PublishListingInputInput!) {
+  publishListing(input: $input) { id status }
+}
+
+mutation DeleteListing($input: DeleteListingInputInput!) {
+  deleteListing(input: $input) { id status }
+}

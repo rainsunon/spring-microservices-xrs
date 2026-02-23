@@ -1,0 +1,6 @@
+query Customers($workspaceId: UUID!, $filter: CustomerFilterInputInput, $page: Int!, $size: Int!) {
+  customers(workspaceId: $workspaceId, filter: $filter, page: $page, size: $size) {
+    items { ...CustomerFields }
+    pageInfo { ...PageInfoFields }
+  }
+}

@@ -1,0 +1,18 @@
+server:
+  port: 8888
+
+spring:
+  application:
+    name: config-server
+  cloud:
+    config:
+      server:
+        git:
+          uri: https://github.com/rag-platform.git
+          search-paths: config-repository
+          default-label: main
+
+logging:
+  level:
+    root: WARN
+    com.xdai.rag: INFO

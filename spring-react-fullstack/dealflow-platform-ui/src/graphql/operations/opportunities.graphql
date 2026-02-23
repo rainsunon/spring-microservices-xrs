@@ -1,0 +1,49 @@
+query Opportunities($workspaceId: UUID!, $filter: OpportunityFilterInputInput, $page: Int!, $size: Int!) {
+  opportunities(workspaceId: $workspaceId, filter: $filter, page: $page, size: $size) {
+    content {
+      id
+      title
+      amount
+      stage
+      expectedCloseDate
+      customer { id displayName }
+      owner { id displayName }
+    }
+    number
+    size
+    totalElements
+    totalPages
+  }
+}
+
+mutation CreateOpportunity($input: CreateOpportunityInputInput!) {
+  createOpportunity(input: $input) {
+    id
+    title
+    amount
+    stage
+    expectedCloseDate
+    customer { id displayName }
+    owner { id displayName }
+  }
+}
+
+mutation UpdateOpportunity($input: UpdateOpportunityInputInput!) {
+  updateOpportunity(input: $input) {
+    id
+    title
+    amount
+    stage
+    expectedCloseDate
+    customer { id displayName }
+    owner { id displayName }
+  }
+}
+
+mutation MoveOpportunityStage($input: MoveOpportunityStageInputInput!) {
+  moveOpportunityStage(input: $input) { id stage }
+}
+
+mutation DeleteOpportunity($input: DeleteOpportunityInputInput!) {
+  deleteOpportunity(input: $input) { id stage }
+}

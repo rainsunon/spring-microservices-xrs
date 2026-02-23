@@ -1,0 +1,3 @@
+mutation ListingDelete($id: ID!, $version: Long!) {
+    deleteListing(id: $id, version: $version)
+}

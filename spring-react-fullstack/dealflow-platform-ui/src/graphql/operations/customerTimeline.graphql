@@ -1,0 +1,6 @@
+query CustomerTimeline($workspaceId: UUID!, $customerId: UUID!, $filter: CustomerTimelineFilterInputInput, $page: Int!, $size: Int!) {
+  customerTimeline(workspaceId: $workspaceId, customerId: $customerId, filter: $filter, page: $page, size: $size) {
+    items { id eventType category source occurredAt actorSubject summary payload }
+    pageInfo { ...PageInfoFields }
+  }
+}

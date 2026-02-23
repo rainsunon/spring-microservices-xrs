@@ -1,0 +1,3 @@
+com.github.xrs.common.security.SecurityCommonAutoConfiguration
+com.github.xrs.common.kafka.KafkaCommonAutoConfiguration
+com.github.xrs.common.outbox.OutboxPublisherProperties

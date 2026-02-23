@@ -1,0 +1,76 @@
+// Footer styles for Monitory Medyczne
+
+.site-footer {
+  background-color: #222;               // dark background
+  color: #aaa;                          // muted link text
+  padding: 1rem;                   // top/bottom padding
+  font-size: 0.875rem;                  // 14px base
+  .footer-nav.nav-col:last-child {
+    /* pull it 1rem (16px) left */
+    margin-left: -10rem;
+  }
+  a {
+    color: #aaa;
+    text-decoration: none;
+    transition: color 0.2s;
+    &:hover {
+      color: #fff;
+    }
+  }
+
+  .footer-contact {
+    list-style: none;
+    padding: 0;
+    margin: 0 2rem 0 0;                  // right margin to separate columns
+
+    li {
+      display: flex;
+      align-items: center;
+      margin-bottom: 1rem;
+
+      img {
+        width: 1.5rem;
+        margin-right: 0.75rem;
+      }
+
+      a { color: #fff; font-weight: 500; } // contact items stand out
+    }
+  }
+
+  .footer-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+
+  }
+
+  .footer-nav {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    &.nav-col {
+      margin-right: 0;
+      &:last-child { margin-right: 0; }
+    }
+
+    li {
+      margin-bottom: 0.75rem;
+    }
+
+    li.fw-bold a {
+      color: #fff;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .footer-row {
+      flex-direction: column;
+    }
+    .footer-contact,
+    .footer-nav.nav-col {
+      margin-right: 0;
+      margin-bottom: 1.5rem;
+    }
+  }
+}

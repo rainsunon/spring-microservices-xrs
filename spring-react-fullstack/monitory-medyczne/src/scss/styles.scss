@@ -1,0 +1,35 @@
+// src/scss/styles.scss
+// Main SCSS entry point for Monitory Medyczne project
+
+// 1) Reset and Normalize
+@import "abstracts/reset";
+
+// 2) Design Tokens (variables, breakpoints, spacing)
+@import "abstracts/variables";
+
+// 3) Global Functions and Mixins
+@import "abstracts/functions";
+@import "abstracts/mixins";
+
+// 4) Bootstrap Core (uses overridden variables)
+@import "vendors/bootstrap";
+
+// 5) Base Styles (typography, base elements)
+@import "base/base";
+
+// 6) Component Styles (shared UI components)
+@import "components/navbar";
+@import "components/footer";
+@import "components/cards";
+
+// 7) Page Styles (specific page layouts)
+@import "pages/about";
+@import "pages/kontakt";
+@import "pages/katalog";
+@import "pages/serwis";
+
+// 8) Theme Overrides (utility classes, code block, container)
+@import "themes/default";
+
+// 9) Utility Helpers (if any additional utilities)
+// @import "utilities/helpers"; // future utilities

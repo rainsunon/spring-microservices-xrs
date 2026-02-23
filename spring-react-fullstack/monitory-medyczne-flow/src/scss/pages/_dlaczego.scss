@@ -1,0 +1,148 @@
+@use "abstracts/variables" as vars;
+@use "abstracts/fonts"    as fonts;
+@use "abstracts/mixins"   as mixins;
+
+.flow6 {
+  background: vars.$bg-cream;   // same page bg
+  position: relative;
+  overflow: hidden;
+
+  // Content wrapper: center, but constrain width
+  &__content {
+    margin: 0 auto;
+    width: clamp(600px, 60%, 1000px);
+  }
+
+  // Left‐column helper
+  &__left {
+    position: relative;
+    // start about 20% from left, shrink to 10% at narrow widths
+    margin-left: clamp(50px, 20vw, 80px);
+    margin-right: clamp(-20px, -5vw, -50px);
+    // ensure the content still flows normally
+    text-align: left;
+    text-wrap: nowrap;
+  }
+
+  // Right‐column helper
+  &__right {
+    // ensure subhead always sits directly under headline
+    display: flex;
+    flex-direction: column;
+    margin-left: clamp(10px, 10vw, 0px);  // shift left slightly on wide
+    min-width: 500px;
+    text-align: left;
+  }
+
+  // Decorative visual centered but nudged left on large screens
+  &__visual {
+    margin-top: -5rem;
+    margin-left: clamp(0px, -10vw, -200px); // move left up to 200px on large
+  }
+
+  // Subhead should always sit under the headline
+  &__subhead {
+    margin-top: clamp(1rem, 2vw, 2rem);
+  }
+
+  // Optional faint watermark behind everything
+  &__watermark {
+    position: absolute;
+    top: 45%;
+    left: .1%;
+    font-family: fonts.$font-head;
+    font-weight: 600;
+    color: rgba(0,0,0,0.04);
+    white-space: pre-line;
+    @include mixins.fluid-range(font-size,  72px, 265px, 320, 1200);
+    line-height: 1.1;
+    z-index: 1;
+  }
+
+  .row {
+    position: relative;
+    z-index: 2;
+  }
+
+  // Red “O nas” pill
+  &__label {
+    display: inline-block;
+    background: vars.$primary;
+    color: #fff;
+    font-family: fonts.$font-head;
+    font-weight: 600;
+    @include mixins.fluid-range(font-size, 16px, 16px, 320, 1200);
+    line-height: 32px;
+    padding: 0 1rem;
+    border-radius: 28px;
+    margin-bottom: 1rem;
+  }
+
+  // Main headline
+  &__headline {
+    font-family: fonts.$font-head;
+    font-weight: 600;
+    color: #000;
+    text-align: left;
+    margin: 0;
+
+    @include mixins.fluid-range(font-size, 56px, 56px, 320, 1200);
+    line-height: 1.3;
+  }
+
+  // Subhead: “Przenieś swój wyświetlacz”
+  &__subhead {
+    font-family: fonts.$font-head;
+    font-weight: 600;
+    color: #131414;
+    margin-top: clamp(1rem, 2vw, 2rem);
+    margin-bottom: clamp(1rem, 2vw, 2rem);
+
+    @include mixins.fluid-range(font-size, 32px, 32px, 320, 1200);
+    line-height: 1.3;
+  }
+
+  // Body text
+  &__copy {
+    font-family: fonts.$font-text;
+    font-weight: 400;
+    color: #131414;
+    margin-bottom: 2rem;
+    max-width: 600px;
+
+    @include mixins.fluid-range(font-size, 18px, 18px, 320, 1200);
+    line-height: 1.4;
+  }
+
+  // “Poznaj nas” CTA
+  &__cta-container {
+    margin-bottom: 3rem;
+  }
+  &__cta-btn {
+    position: relative;
+    background: #fff;
+    color: #131414;
+    font-family: fonts.$font-text;
+    font-weight: 600;
+    @include mixins.fluid-range(font-size, 16px, 16px, 320, 1200);
+    line-height: 24px;
+    padding: 0.5rem 1.5rem;
+    border-radius: 106px;
+    border: none;
+    box-shadow: 0 5px 8px rgba(0,0,0,0.05);
+    top: 5px;
+  }
+
+  // Decorative monitor illustration
+  &__visual {
+    position: relative;
+    margin-top: -5rem; // overlaps slightly
+    text-align: center;
+    z-index: 2;
+
+    img {
+      width: clamp(300px, 80vw, 1168px);
+      height: auto;
+    }
+  }
+}

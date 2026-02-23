@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Monitory medyczne – Serwis (Flow 4)</title>
+
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="page-serwis">
+<!-- NAVBAR (optional placeholder, remove if you already include one globally) -->
+<header class="mm-navbar">
+    <!-- Gray rule -->
+    <div class="mm-navbar__rule"></div>
+
+    <nav class="navbar navbar-expand-lg navbar-light mm-navbar__wrap">
+        <!-- Logo -->
+        <a class="navbar-brand mm-navbar__brand" href="index.html" aria-label="iQrad">
+            <img src="img/flow4/icons/logo.svg" alt="iQrad">
+        </a>
+
+        <!-- Hamburger toggler -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mmNav"
+                aria-controls="mmNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Collapsible content -->
+        <div class="collapse navbar-collapse justify-content-center" id="mmNav">
+            <!-- Center menu -->
+            <ul class="navbar-nav mm-navbar__menu d-flex gap-3 ps-4">
+                <li class="nav-item"><a class="nav-link mm-navbar__link" href="o-nas.html">O nas<span class="mm-navbar__underline"></span></a></li>
+                <li class="nav-item"><a class="nav-link mm-navbar__link" href="oferta.html">Oferta<span class="mm-navbar__underline"></span></a></li>
+                <li class="nav-item"><a class="nav-link mm-navbar__link" href="katalog.html">Katalogi<span class="mm-navbar__underline"></span></a></li>
+                <li class="nav-item"><a class="nav-link mm-navbar__link" href="faq.html">Faq<span class="mm-navbar__underline"></span></a></li>
+                <li class="nav-item"><a class="nav-link mm-navbar__link active" href="serwis.html">Serwis<span class="mm-navbar__underline"></span></a></li>
+                <li class="nav-item"><a class="nav-link mm-navbar__link" href="kontakt.html">Kontakt<span class="mm-navbar__underline"></span></a></li>
+            </ul>
+        </div>
+        <!-- Right cluster -->
+        <div class="d-flex align-items-center gap-3 mm-navbar__right">
+            <a href="tel:+48660468569" class="mm-navbar__phone text-decoration-none d-flex align-items-center">
+                <img src="img/flow4/icons/phone.svg" alt="Phone" class="mm-navbar__phone-icon">
+                <span class="mm-navbar__phone-text">+48 660 468 569</span>
+            </a>
+            <button class="mm-navbar__lang ms-2" aria-label="Język: polski">Pl</button>
+        </div>
+    </nav>
+</header>
+
+
+
+<!-- ============ MONITOR SECTION ============ -->
+<section class="flow4 py-5">
+    <div class="container" style="max-width:1920px;">
+        <!-- 2) Badge -->
+        <div class="row mb-4">
+            <div class="col text-center">
+                <span class="flow4__badge">LG Monitory Medyczne</span>
+            </div>
+        </div>
+
+        <!-- 3 + 6) Title -->
+        <div class="row mb-5">
+            <div class="col text-center">
+                <h2 class="flow4__title">Nasz Precyzja, Twoja Wizja</h2>
+            </div>
+        </div>
+
+        <!-- 4,5,6,7,8) Media area -->
+        <div class="row flow4__monitors-container">
+
+            <div class="col p-0 position-relative">
+                <!-- Shadow -->
+                <img src="img/flow4/shadow.png"
+                     class="position-absolute start-50 translate-middle-x w-100 flow4__shadow"
+                     alt="" />
+
+                <!-- Carousel dots -->
+                <div class="flow4__dots position-absolute d-flex flex-column">
+                    <span class="flow4__dot"></span>
+                    <span class="flow4__dot flow4__dot--active"></span>
+                    <span class="flow4__dot"></span>
+                </div>
+
+                <div class="flow4__monitors-wrapper mx-auto position-relative">
+
+                    <!-- Monitor image -->
+                    <img src="img/flow4/monitor.png"
+                         alt="Monitory medyczne"
+                         class="flow4__monitors img-fluid d-block w-100" />
+
+
+                    <!-- CTA block -->
+                    <div class="flow4__cta position-absolute d-flex align-items-start">
+                        <div class="flow4__cta-block d-flex align-items-start justify-content-start">
+                            <div class="flow4__cta-text">
+                                <div class="flow4__cta-pre">Monitory Diagnostyczne</div>
+                                <div class="flow4__cta-main">For Professional Diagnosis</div>
+                            </div>
+                            <img src="img/flow4/icons/right-arrow.svg"
+                                 alt=""
+                                 class="flow4__cta-icon img-fluid" />
+                        </div>
+                    </div>
+                    <!-- Hotspot -->
+                    <div class="flow4__hotspot position-absolute d-flex align-items-center">
+                        <div class="flow4__hotspot-circle d-flex align-items-center justify-content-center">
+                            <img src="img/flow4/icons/monitor-point.svg" alt="" class="img-fluid" />
+                        </div>
+                        <div class="flow4__hotspot-line"></div>
+                        <div class="flow4__hotspot-labels">
+                            <div class="flow4__hotspot-title">5MP Diagnostic</div>
+                            <div class="flow4__hotspot-sub">21HQ613D</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+<!-- FOOTER placeholder off -->
+<footer class="d-none"></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+        crossorigin="anonymous"></script>
+
+</body>
+</html>

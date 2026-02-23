@@ -1,0 +1,4 @@
+package com.github.xrs.payment.domain.spi;
+
+public class ProviderAuthResult {
+}

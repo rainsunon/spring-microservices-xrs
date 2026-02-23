@@ -1,0 +1,64 @@
+[versions]
+java = "21"
+spring-boot = "3.5.10"
+aws-sdk = "2.29.5"
+snowflake-jdbc = "3.27.1"
+clickhouse-jdbc = "0.6.2"
+lombok = "1.18.42"
+springdoc = "2.8.15"
+opentelemetry = "1.45.0"
+testcontainers = "1.20.5"
+postgres = "42.7.8"
+jackson = "2.18.2"
+junit = "6.0.1"
+
+[libraries]
+# ---- BOMs (declare as normal libraries; import with platform(...)) ----
+springboot     = { group = "org.springframework.boot", name = "spring-boot-dependencies", version.ref = "spring-boot" }
+aws            = { group = "software.amazon.awssdk",   name = "bom",                      version.ref = "aws-sdk" }
+opentelemetry  = { group = "io.opentelemetry",         name = "opentelemetry-bom",        version.ref = "opentelemetry" }
+testcontainers = { group = "org.testcontainers",       name = "testcontainers-bom",       version.ref = "testcontainers" }
+jackson        = { group = "com.fasterxml.jackson",    name = "jackson-bom",              version.ref = "jackson" }
+lombok = { module = "org.projectlombok:lombok", version.ref = "lombok" }
+
+# ---- Starters (versions come from Spring Boot BOM) ----
+spring_boot_starter_web = { module = "org.springframework.boot:spring-boot-starter-web" }
+spring_boot_starter_validation = { module = "org.springframework.boot:spring-boot-starter-validation" }
+spring_boot_starter_oauth2_resource_server = { module = "org.springframework.boot:spring-boot-starter-oauth2-resource-server" }
+spring_boot_starter_actuator = { module = "org.springframework.boot:spring-boot-starter-actuator" }
+spring_boot_starter_jdbc = { module = "org.springframework.boot:spring-boot-starter-jdbc" }
+spring_boot_starter_data_jpa = { module = "org.springframework.boot:spring-boot-starter-data-jpa" }
+spring_boot_starter_batch = { module = "org.springframework.boot:spring-boot-starter-batch" }
+spring_boot_starter = { module = "org.springframework.boot:spring-boot-starter" }
+spring_boot_starter_test = { module = "org.springframework.boot:spring-boot-starter-test" }
+spring_boot_starter_cache = { module = "org.springframework.boot:spring-boot-starter-cache" }
+spring_boot_starter_data_redis = { module = "org.springframework.boot:spring-boot-starter-data-redis" }
+
+# ---- Docs ----
+springdoc_webmvc_ui = { module = "org.springdoc:springdoc-openapi-starter-webmvc-ui", version.ref = "springdoc" }
+
+# ---- Drivers / clients ----
+postgresql = { module = "org.postgresql:postgresql", version.ref = "postgres" }
+snowflake_jdbc = { module = "net.snowflake:snowflake-jdbc", version.ref = "snowflake-jdbc" }
+clickhouse_jdbc = { module = "com.clickhouse:clickhouse-jdbc", version.ref = "clickhouse-jdbc" }
+
+# ---- AWS SDK v2 (version via aws BOM) ----
+aws_s3 = { module = "software.amazon.awssdk:s3" }
+aws_sqs = { module = "software.amazon.awssdk:sqs" }
+aws_netty_nio_client = { module = "software.amazon.awssdk:netty-nio-client", version.ref = "aws-sdk" }
+aws_s3_transfer_manager = { module = "software.amazon.awssdk:s3-transfer-manager", version.ref = "aws-sdk" }
+
+# ---- Observability (version via OTEL BOM) ----
+otel_otlp = { module = "io.opentelemetry:opentelemetry-exporter-otlp" }
+
+# ---- Tests (versions via Testcontainers BOM) ----
+junit_jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit" }
+tcjunit = { module = "org.testcontainers:junit-jupiter" }
+tcpostgresql = { module = "org.testcontainers:postgresql" }
+tclocalstack = { module = "org.testcontainers:localstack" }
+tcclickhouse = { module = "org.testcontainers:clickhouse" }
+
+[plugins]
+spring_boot = { id = "org.springframework.boot", version.ref = "spring-boot" }
+spotless = { id = "com.diffplug.spotless", version = "7.0.1" }
+flyway = { id = "org.flywaydb.flyway", version = "10.18.1" }

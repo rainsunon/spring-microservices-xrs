@@ -1,0 +1,50 @@
+# Gradle build output
+build/
+**/build/
+
+# Gradle Wrapper
+.gradle/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDE files
+.idea/
+*.iml
+*.ipr
+*.iws
+*.swp
+*.swo
+*.DS_Store
+
+# OS generated files
+Thumbs.db
+.DS_Store
+
+# Logs
+*.log
+
+# Docker
+*.pid
+
+# Misc
+*.class
+*.jar
+*.war
+*.ear
+
+# Node
+node_modules/
+
+# Python
+__pycache__/
+*.pyc
+
+# VSCode
+.vscode/
+
+# Others
+*.local
+*.tmp
+*.bak
+*.orig
+*.rej
+

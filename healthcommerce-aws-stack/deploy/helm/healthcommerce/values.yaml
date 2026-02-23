@@ -1,0 +1,12 @@
+global:
+  imagePullPolicy: IfNotPresent
+  imagePullSecrets: []
+
+istio:
+  enabled: true
+  gateway:
+    hosts:
+      - "*"
+    serviceName: "api-gateway"
+
+services: []

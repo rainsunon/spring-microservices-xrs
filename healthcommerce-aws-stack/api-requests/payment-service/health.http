@@ -1,0 +1,6 @@
+### POST Create Payment Intent
+POST http://localhost:4002/actuator/health
+
+### Check Health
+GET http://localhost:4002/actuator/health
+

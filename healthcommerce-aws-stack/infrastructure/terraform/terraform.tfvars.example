@@ -1,0 +1,40 @@
+# Example values. Copy to terraform.tfvars to override defaults.
+aws_region   = "us-east-1"
+cluster_name = "healthcommerce-eks"
+eks_version  = "1.29"
+
+vpc_cidr = "10.0.0.0/16"
+
+node_instance_types = ["t3.medium"]
+node_min_size       = 2
+node_max_size       = 5
+node_desired_size   = 3
+
+fargate_namespaces = ["fargate"]
+
+tags = {
+  Project = "healthcommerce"
+  Env     = "dev"
+}
+
+image_tag                = "latest"
+ecr_image_retention_count = 30
+
+image_tags = {
+  api-gateway      = "latest"
+  auth-service     = "latest"
+  patient-service  = "latest"
+  billing-service  = "latest"
+  analytics-service = "latest"
+}
+
+image_pull_secrets = [
+  {
+    name = "ecr-pull-secret"
+  }
+]
+
+# Redis/ElastiCache Configuration
+enable_elasticache = true
+redis_node_type = "cache.t3.small"
+redis_num_cache_nodes = 2

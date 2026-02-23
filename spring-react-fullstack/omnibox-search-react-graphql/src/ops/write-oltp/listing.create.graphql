@@ -1,0 +1,6 @@
+# input CreateListingInput { contactId: ID!, mlsId: String, subtitle: String, title: String! }
+mutation ListingCreate($input: CreateListingInput!) {
+    createListing(input: $input) {
+        ...ListingDetails
+    }
+}

@@ -1,0 +1,19 @@
+{{- range .Values.services }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "healthcommerce.serviceName" . }}
+  labels:
+    app.kubernetes.io/name: {{ include "healthcommerce.serviceName" . }}
+    app.kubernetes.io/part-of: healthcommerce
+spec:
+  type: {{ .serviceType | default "ClusterIP" }}
+  selector:
+    app.kubernetes.io/name: {{ include "healthcommerce.serviceName" . }}
+  ports:
+    - name: http
+      port: {{ .port }}
+      targetPort: {{ .containerPort }}
+{{- end }}
+

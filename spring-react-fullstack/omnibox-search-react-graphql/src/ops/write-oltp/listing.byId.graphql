@@ -1,0 +1,3 @@
+query ListingById($id: ID!) {
+    listing(id: $id) { ...ListingDetails }
+}

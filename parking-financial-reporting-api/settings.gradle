@@ -1,0 +1,12 @@
+
+
+// Root multi-module configuration
+rootProject.name = 'parking-financial-reporting-api'
+
+// Include modules
+include 'modules:reporting-api'
+include 'modules:reporting-worker'
+
+// For nicer project paths in IDE/CI
+project(':modules:reporting-api').name  = 'reporting-api'
+project(':modules:reporting-worker').name = 'reporting-worker'

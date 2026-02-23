@@ -1,0 +1,12 @@
+mutation ImportVideosByPublisher($provider: VideoProvider!, $publisherName: String!) {
+  importVideosByPublisher(provider: $provider, publisherName: $publisherName) {
+    id
+    title
+    source
+    durationMs
+    description
+    externalVideoId
+    uploadDate
+    createdUserId
+  }
+}

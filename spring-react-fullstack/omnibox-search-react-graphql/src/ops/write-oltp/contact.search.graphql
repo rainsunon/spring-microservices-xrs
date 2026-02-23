@@ -1,0 +1,6 @@
+# For grid (search endpoint returns simple list)
+query ContactsSearch($q: String!, $first: Int = 20) {
+    searchContacts(q: $q, first: $first) {
+        ...ContactListFields
+    }
+}

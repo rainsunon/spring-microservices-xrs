@@ -1,0 +1,78 @@
+/* Fill viewport and disable window scroll */
+html, body, #root { height: 100%; }
+body { margin: 0; overflow: hidden; }
+
+/* Full-bleed viewport area for the app */
+.app-viewport {
+  position: fixed;           /* pins to the window edges */
+  inset: 0;                  /* top:0 right:0 bottom:0 left:0 */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top controls (your Add/Delete toolbar, omnibox header, etc.) */
+.app-toolbar {
+  flex: 0 0 auto;
+}
+
+/* The content below toolbar takes the rest; MUST allow inner overflow */
+.app-content {
+  flex: 1 1 auto;
+  min-height: 0;             /* CRITICAL for child overflow to work in flex */
+  display: flex;
+  flex-direction: column;
+  padding: 0 !important;     /* no horizontal padding -> no right gutter */
+  margin: 0 !important;
+}
+
+/* Grid wrapper inside content; it owns the scroll area */
+.grid-wrap {
+  flex: 1 1 auto;
+  min-height: 0;             /* CRITICAL */
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* The table’s only scroll container */
+.smart-table-scroll {
+  height: 100%;
+  width: 100%;
+  overflow: auto;
+
+  /* Slim scrollbar (WebKit + Firefox) */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0,0,0,.35) transparent;
+}
+.smart-table-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+.smart-table-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(0,0,0,.35);
+  border-radius: 4px;
+}
+.smart-table-scroll::-webkit-scrollbar-track { background: transparent; }
+
+/* Header sticks at the top of the grid and looks separated */
+.smart-table-scroll thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bs-light) !important;
+  //border-bottom: 1px solid var(--bs-border-color) !important;
+}
+
+/* Table sizing: allow one column to stretch */
+.smart-table-scroll table {
+  width: 100%;
+  table-layout: auto;
+}
+
+/* Checkbox contrast + new/updated row fade (kept) */
+.form-check-input { border-color: #495057 !important; }
+.form-check-input:checked { border-color: #495057 !important; }
+.form-check-input:focus { box-shadow: 0 0 0 0.15rem rgba(73,80,87,.25) !important; }
+
+@keyframes rowHighlightFade {
+  0%   { background-color: var(--bs-success-bg-subtle, #d1e7dd); }
+  85%  { background-color: var(--bs-success-bg-subtle, #d1e7dd); }
+  100% { background-color: transparent; }
+}
+.table tbody tr.table-success { animation: rowHighlightFade 3s ease-out forwards; }

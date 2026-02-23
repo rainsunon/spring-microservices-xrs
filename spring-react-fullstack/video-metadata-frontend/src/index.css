@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* — Colors — */
+  --gold: #b58b4a;
+  --text-primary: #1a1a1a;
+  --text-secondary: #555555;
+  --link: #007aff;
+  --background-dark: #2d2d2d;
+
+  --color-bg-footer: #1a1a1a;
+  --color-text-footer: #ffffff;
+  --color-text-muted: #cccccc;
+  --color-accent: #b58b4a;
+  --color-border: #333333;
+
+  /* — Typography — */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --fz-sm: 0.875rem;
+  --fz-md: 1rem;
+
+  /* — Spacing — */
+  --spacer: 1rem;
+  --spacer-lg: 2rem;
+
+  /* — Swiper Overrides — */
+  --swiper-navigation-size: 44px;
+  --swiper-theme-color: #007aff;
+}
+
+/* — Box sizing & reset — */
+html {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+/* — Base body — */
+body {
+  height: 100%;
+  margin: 0;
+  font-family: var(--font-sans), sans-serif;   /* ← generic fallback */
+  font-size: var(--fz-md);
+  line-height: 1.7;
+  overflow-y: scroll;
+  -ms-overflow-style: none;                    /* hide IE scrollbar */
+}
+body::-webkit-scrollbar {
+  display: none;                               /* hide WebKit scrollbar */
+}
+
+/* — App container & scroll snap — */
+#root {
+  height: 100%;
+  scroll-snap-type: y mandatory;
+}
+
+/* — Sections offset for pinned header — */
+section {
+  scroll-margin-top: 65px;
+}
+
+/* — Responsive font-size bump — */
+@media screen and (min-width: 1024px) {
+  body {
+    font-size: 18px;
+  }
+}
+
+/* — Links & images — */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}

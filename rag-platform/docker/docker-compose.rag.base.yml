@@ -1,0 +1,127 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: postgres
+    restart: always
+    env_file:
+      - .env.${ENV:-local}
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    networks: [backend]
+
+  redis:
+    image: redis:7
+    container_name: redis
+    env_file:
+      - .env.${ENV:-local}
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: [ "CMD", "redis-cli", "ping" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks: [backend]
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: pgadmin
+    env_file:
+      - .env.${ENV:-local}
+    ports:
+      - "${PGADMIN_PORT:-5050}:80"
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [backend]
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.12.2
+    container_name: elasticsearch
+    env_file:
+      - .env.${ENV:-local}
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - JDK_JAVA_OPTIONS=
+      - ES_JAVA_OPTS=${ES_JAVA_OPTS:--Xms512m -Xmx512m}
+    ports:
+      - "9200:9200"
+    volumes:
+      - esdata:/usr/share/elasticsearch/data
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:9200/_cluster/health" ]
+      interval: 20s
+      timeout: 10s
+      retries: 5
+    networks: [backend]
+
+  logstash:
+    image: docker.elastic.co/logstash/logstash:8.12.2
+    container_name: logstash
+    env_file:
+      - .env.${ENV:-local}
+    environment:
+      - JDK_JAVA_OPTIONS=
+      - LS_JAVA_OPTS=${LS_JAVA_OPTS:- -Xms256m -Xmx256m}
+    ports:
+      - "5001:5001"
+    volumes:
+      - ./logstash/docker/logstash.conf:/usr/share/logstash/pipeline/logstash.conf
+      - ./logstash/docker/logstash.yml:/usr/share/logstash/config/logstash.yml
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    networks: [backend]
+
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.12.2
+    container_name: kibana
+    env_file:
+      - .env.${ENV:-local}
+    ports:
+      - "5601:5601"
+    environment:
+      - ELASTICSEARCH_HOSTS=${ELASTICSEARCH_URL}
+      - xpack.security.enabled=false
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    networks: [backend]
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:latest
+    container_name: otel-collector
+    ports:
+      - "4318:4318"
+    volumes:
+      - ./otelcol/docker/otel-collector-config.yml:/etc/otelcol/config.yaml
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    networks: [backend]
+
+volumes:
+  pgdata:
+  redisdata:
+  esdata:
+
+networks:
+  backend:

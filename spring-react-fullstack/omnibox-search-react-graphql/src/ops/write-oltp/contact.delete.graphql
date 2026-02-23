@@ -1,0 +1,4 @@
+# Single delete per schema (bulk = client-side loop)
+mutation ContactDelete($id: ID!, $version: Long!) {
+    deleteContact(id: $id, version: $version)
+}

@@ -1,0 +1,209 @@
+// src/scss/pages/_serwis.scss
+
+// 1) Hero
+.serwis-hero {
+  position: relative;
+  background: url('../img/serwis-hero.jpg') center/cover no-repeat;
+  min-height: 50vh;
+  display: flex;
+  align-items: center; // vertical center content
+
+  &__overlay {
+    position: absolute; inset: 0;
+    background-color: rgba(0,0,0,0.4);
+  }
+
+  .badge {
+    font-size: 0.75rem;
+  }
+
+  h1 {
+    font-size: 2.5rem; font-weight: 700;
+    @media (min-width: $break-md) { font-size: 3.5rem; }
+  }
+
+  h5 {
+    font-size: 2rem;
+    font-weight: 400;
+    margin-top: 0.5rem;
+  }
+
+  &__lead {
+    color: rgba(255,255,255,0.85);
+    max-width: 600px;
+    font-size: 1rem;
+    @media (min-width: $break-md) { font-size: 1.125rem; }
+  }
+}
+
+// 2) Form wrapper
+.serwis-form {
+  background: $body-bg;
+  padding-top: 3rem;
+  h2 {
+    font-size: 2rem; font-weight: 700;
+  }
+  .section-title{ position: relative; }
+  .section-title::after{
+    content:"";
+    display:block;
+    width:100vw;           /* full viewport width */
+    height:1px;            /* 1px line */
+    background: $font-color-gray-60;    /* grey */
+    position:relative;
+    left:50%;
+    transform:translateX(-50%); /* center the 100vw line */
+    margin-top:8px;        /* spacing under the text */
+    bottom: 0;
+    pointer-events: none;
+    opacity: .25;
+    margin-block: 30px;
+  }
+
+  .formularz::before {
+      content: "";
+      position: absolute;
+      /* 1 — let it cover the whole viewport */
+      width: 100vw;
+      height: 1px;
+      background: $font-color-gray-60;
+      opacity: .25;
+
+      /* 2 — centre it, ignoring container padding */
+      left: 50%;
+      transform: translateX(-50%);
+
+      bottom: 0;
+      pointer-events: none;   // safeguard: nothing clickable
+    }
+  }
+
+// 3) Section headings + labels
+.serwis-form h5 {
+  font-size: 1.25rem; font-weight: 600;
+}
+.serwis-form .form-label.small {
+  font-weight: 600;
+}
+
+// 4) Inputs & textarea
+.serwis-form .form-control {
+  border-radius: $input-border-radius;
+  &.form-control-lg {
+    padding: 0.75rem 1rem;
+    background: #fff;
+  }
+}
+
+.serwis-form input[type="radio"] {
+  // remove default appearance
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid $font-color-gray-60;   // gray ring when unchecked
+  border-radius: 50%;
+  background-color: #fff;
+  position: relative;
+  margin-top: 0.25rem;
+  cursor: pointer;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 0.625rem;
+    height: 0.625rem;
+    background: $danger;           // red dot
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform .15s ease-in-out;
+  }
+
+  &:checked {
+    border-color: $danger;         // red ring when checked
+  }
+
+  &:checked::after {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+// 5) Radio buttons
+.serwis-form .form-check-input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.2rem;
+}
+.serwis-form .form-check-label {
+  margin-left: 0.5rem;
+  font-size: 0.95rem;
+}
+
+// 6) Drop area
+.serwis-droparea {
+  border: 1px dashed rgba($secondary,0.4);
+  border-radius: $input-border-radius;
+  img { width: 2rem; }
+  p { color: $secondary; font-size: 0.9rem; }
+}
+
+// 7) Disclaimers
+.serwis-form .disclaimer {
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 0;
+
+  input[type="checkbox"] {
+    position: absolute; opacity:0;
+  }
+
+  &__icon {
+    width: 1rem;
+    height: 1rem;
+    margin-top: 0.25rem;       // nudge it to match text top
+    background-color: $danger;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background-size: 0.6rem 0.6rem;
+    background-repeat: no-repeat;
+    background-position: center;
+    transition: background-image .2s;
+  }
+
+  input + &__icon {
+    background-image: url('public/icons/check.svg');
+  }
+  // when checked, show white check
+  input:checked + &__icon {
+    background-image: url('public/icons/check.svg');
+  }
+
+  &__text {
+    line-height: 1.4;
+    font-size: .75rem;
+    font-weight: 600;
+    color: $font-color-secondary;
+  }
+}
+
+// 8) Submit button
+.serwis-form button[type="submit"] {
+  border-radius: 2rem;
+  font-weight: 600;
+  margin-top: 1rem;
+}
+
+// 9) Responsive tweaks
+@media (min-width: $break-lg) {
+  .serwis-form {
+    padding-top: 4rem;
+    .disclaimer { margin-right: 2rem; }
+  }
+  .serwis-form button[type="submit"] {
+    margin-top: 0;
+  }
+}

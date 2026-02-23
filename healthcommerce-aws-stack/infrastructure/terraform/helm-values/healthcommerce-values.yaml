@@ -1,0 +1,71 @@
+global:
+  imagePullPolicy: IfNotPresent
+
+istio:
+  enabled: true
+  gateway:
+    hosts:
+      - "*"
+    serviceName: "api-gateway"
+
+services:
+  - name: api-gateway
+    image:
+      repository: "REPLACE_ME/api-gateway"
+      tag: "latest"
+    port: 4004
+    containerPort: 4004
+    env:
+      - name: SPRING_PROFILES_ACTIVE
+        value: "k8s"
+    config:
+      APP_NAME: "api-gateway"
+
+  - name: auth-service
+    image:
+      repository: "REPLACE_ME/auth-service"
+      tag: "latest"
+    port: 4005
+    containerPort: 4005
+    env:
+      - name: SPRING_PROFILES_ACTIVE
+        value: "k8s"
+    config:
+      APP_NAME: "auth-service"
+
+  - name: patient-service
+    image:
+      repository: "REPLACE_ME/patient-service"
+      tag: "latest"
+    port: 4000
+    containerPort: 4000
+    env:
+      - name: SPRING_PROFILES_ACTIVE
+        value: "k8s"
+    config:
+      APP_NAME: "patient-service"
+
+  - name: billing-service
+    image:
+      repository: "REPLACE_ME/billing-service"
+      tag: "latest"
+    port: 4001
+    containerPort: 4001
+    env:
+      - name: SPRING_PROFILES_ACTIVE
+        value: "k8s"
+    config:
+      APP_NAME: "billing-service"
+
+  - name: analytics-service
+    image:
+      repository: "REPLACE_ME/analytics-service"
+      tag: "latest"
+    port: 4010
+    containerPort: 4010
+    env:
+      - name: SPRING_PROFILES_ACTIVE
+        value: "k8s"
+    config:
+      APP_NAME: "analytics-service"
+

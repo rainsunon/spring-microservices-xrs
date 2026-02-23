@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: loans-analytics-delta-pipeline
+  datasource:
+    url: jdbc:postgresql://localhost:5452/loans
+    username: loans
+    password: loans
+    hikari:
+      maximum-pool-size: 10
+  flyway:
+    enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+
+loans:
+  ingestion:
+    input-dir: ./data
+    cli-enabled: false
+    enabled-feeds: ["LOAN_MASTER", "PAYMENT_TRANSACTION"]
+logging:
+  level:
+    root: INFO
+    org.flywaydb: DEBUG
+    org.springframework.security: INFO
+    org.springframework.web: INFO
+    org.hibernate.SQL: ${LOG_SQL_LEVEL:WARN}
+    com.github.xrs.loansanalytics: DEBUG
+    org.springframework.graphql: DEBUG
+    org.springframework.jdbc.core: DEBUG
+    org.springframework.jdbc.support: DEBUG
+    org.springframework.jdbc.datasource.DataSourceTransactionManager: DEBUG
+    org.springframework.transaction: TRACE
+    org.springframework.dao: DEBUG
+    org.postgresql: DEBUG
+app:
+  web:
+    cors:
+      allowed-origins:
+        - "http://localhost:5173"
+        - "http://localhost:3000"

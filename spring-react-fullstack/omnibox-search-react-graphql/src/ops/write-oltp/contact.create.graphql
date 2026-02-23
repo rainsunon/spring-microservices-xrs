@@ -1,0 +1,6 @@
+# input CreateContactInput { email: String!, fullName: String!, label: String, phone: String }
+mutation ContactCreate($input: CreateContactInput!) {
+    createContact(input: $input) {
+        ...ContactDetails
+    }
+}

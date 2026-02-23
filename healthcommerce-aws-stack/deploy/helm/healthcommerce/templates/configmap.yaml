@@ -1,0 +1,18 @@
+{{- range .Values.services }}
+{{- if .config }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "healthcommerce.serviceName" . }}-config
+  labels:
+    app.kubernetes.io/name: {{ include "healthcommerce.serviceName" . }}
+    app.kubernetes.io/part-of: healthcommerce
+
+data:
+{{- range $key, $value := .config }}
+  {{ $key }}: {{ $value | quote }}
+{{- end }}
+{{- end }}
+{{- end }}
+

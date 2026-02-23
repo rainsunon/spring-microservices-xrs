@@ -1,0 +1,48 @@
+{
+  "name": "stepup-auth-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck:watch": "tsc -p tsconfig.json --noEmit --watch --pretty false",
+    "dev:idea": "concurrently -k -n vite,tsc \"npm:dev\" \"npm:typecheck:watch\"",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "format": "prettier -w .",
+    "test:e2e": "playwright test",
+    "typecheck:watch:links": "node scripts/tsc-watch-links.mjs",
+    "dev:links": "concurrently --raw \"vite\" \"node scripts/tsc-watch-links.mjs\""
+  },
+  "dependencies": {
+    "@emotion/react": "^11.13.0",
+    "@emotion/styled": "^11.13.0",
+    "@hookform/resolvers": "^3.9.0",
+    "@mui/icons-material": "^6.1.0",
+    "@mui/material": "^6.1.0",
+    "@tanstack/react-query": "^5.56.0",
+    "axios": "^1.7.7",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-router-dom": "^6.27.0",
+    "sonner": "^1.5.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^25.0.10",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "@vitejs/plugin-react": "^5.1.2",
+    "concurrently": "^9.2.1",
+    "eslint": "^9.7.0",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "eslint-plugin-react-refresh": "^0.4.9",
+    "prettier": "^3.3.3",
+    "typescript": "^5.6.3",
+    "vite": "^7.3.1"
+  }
+}

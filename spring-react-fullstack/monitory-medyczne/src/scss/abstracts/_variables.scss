@@ -1,0 +1,44 @@
+// src/scss/abstracts/_variables.scss
+// Design tokens: colors, typography, spacing, radii, breakpoints
+
+// Colors
+$primary:       #0A7DB8 !default;
+$danger:        #E11D48 !default;
+$success:       #23C552 !default;
+$secondary:     #504E4C !default;
+$body-bg:       #F0ECE4 !default;
+$body-color:    #212529 !default;
+$font-color-secondary:    #898682 !default;
+$font-color-gray-60: #778294;
+$color-status-error: #ff0000;
+$form-check-input-checked-color: #E21E26 !default;
+
+// Typography
+$font-family-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Noto Sans", sans-serif !default;
+$font-family-monospace:  "Source Code Pro", Menlo, Monaco, Consolas, "Courier New", monospace !default;
+
+// Border radius
+$border-radius:     0.5rem !default;
+$border-radius-lg:  1rem   !default;
+$input-border-radius: 1.5rem   !default;
+
+// Breakpoints
+$break-sm: 576px !default;
+$break-md: 768px !default;
+$break-lg: 992px !default;
+$break-xl:1200px !default;
+$break-xxl:1400px !default;
+
+// Spacing scale
+$spacer: 1rem !default;
+$spacer-half: .5rem;
+$spacer-double: 2rem;
+
+// Z-index layers
+$z-index-dropdown:       1000 !default;
+$z-index-sticky:         1020 !default;
+$z-index-fixed:          1030 !default;
+$z-index-modal-backdrop: 1040 !default;
+$z-index-modal:          1050 !default;
+$z-index-popover:        1060 !default;
+$z-index-tooltip:        1070 !default;

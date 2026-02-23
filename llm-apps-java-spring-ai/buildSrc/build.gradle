@@ -1,0 +1,19 @@
+plugins {
+    id 'groovy-gradle-plugin'
+}
+
+repositories {
+    mavenCentral()
+}
+
+ext {
+    set("springBootVersion", '4.0.2')
+    set("dependencyManagementVersion", '1.1.7')
+    set("graalvmVersion", '0.11.4')
+}
+
+dependencies {
+    implementation "io.spring.gradle:dependency-management-plugin:${dependencyManagementVersion}"
+    implementation "org.springframework.boot:spring-boot-gradle-plugin:${springBootVersion}"
+    implementation "org.graalvm.buildtools:native-gradle-plugin:${graalvmVersion}"
+}

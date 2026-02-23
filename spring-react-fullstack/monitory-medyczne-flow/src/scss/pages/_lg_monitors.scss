@@ -1,0 +1,170 @@
+@use "abstracts/variables" as vars;
+
+/* ====== Tokens from XD ====== */
+$color-copy:          #0A0A0A;          // body text
+$color-watermark:     #000000;          // big word with 3% opacity
+$color-white:         #FFFFFF;
+$color-red:           #E21E26;
+
+$font-headline:       "LG EI Headline Semibold", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+$font-body:           "LG EI Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+/* Measurements from XD */
+$watermark-font:      281px;            // 281/374 from XD
+$watermark-line:      374px;
+$copy-size:           18px;             // 18/24 from XD
+$copy-line:           24px;
+
+$btn-height:          48px;             // both buttons
+$btn-white-radius:    24px;             // XD
+$btn-red-radius:      106px;            // XD
+$btn-shadow:          0px 5px 8px #0000000D;
+
+$icon-gap:            5.74px;           // ~6px gap from XD (kept exact)
+
+/* Helper icon sizes */
+.icon-20 { width: 20px; height: 20px; }
+.icon-15 { width: 15px; height: 15px; }
+.me-icon { margin-right: $icon-gap; }
+
+/* ====== Section styling ====== */
+.section-radiology {
+  background: vars.$bg-cream;
+
+  /* responsive ~50px left margin for the image area */
+  .radiology-visual {
+    margin-left: clamp(8px, 3vw, 50px);
+    z-index: 2;
+  }
+
+  /* Grid that never stacks: image left shrinks, text right keeps width */
+  .radiology-grid {
+    display: grid;
+    /* Left col can shrink down to 260px; right col keeps 336–520px */
+    grid-template-columns: minmax(260px, 1fr) minmax(336px, 520px);
+    align-items: start;
+    column-gap: clamp(16px, 3.5vw, 48px);
+  }
+
+  /* Image scales down, never overflows */
+  .monitors-img {
+    width: min(100%, 720px);  /* cap similar to screenshot */
+    height: auto;
+    display: block;
+  }
+
+  /* Right copy per XD */
+  .radiology-copy {
+    max-width: 336px;
+    font-family: $font-body;
+    font-weight: 400;
+    font-size: $copy-size;   // 18px
+    line-height: $copy-line; // 24px
+    color: $color-copy;      // #0A0A0A
+    margin: 0;
+  }
+
+  /* CTA block width follows the copy width; buttons are 50% of it */
+  .cta-stack {
+    max-width: 336px;
+    .btn {
+      width: 50%;            /* << requirement */
+      min-width: 190px;      /* XD width floor */
+      height: $btn-height;   /* 48px */
+      font-family: $font-body;
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 24px;
+      padding-inline: 18px;
+    }
+  }
+
+  .btn-white-pill {
+    background: $color-white;
+    color: $color-copy;
+    border-radius: 24px;
+    box-shadow: $btn-shadow;
+    border: 0;
+  }
+  .btn-red-pill {
+    background: $color-red;  /* #E21E26 */
+    color: #0A0A0A;
+    border-radius: 106px;
+    border: 0;
+  }
+
+  /* Watermark from earlier (unchanged) */
+  .radiology-watermark {
+    position: absolute;
+    left: -60%; right: 0;
+    top: 25%;
+    //bottom: clamp(-24px, -2vw, -8px);
+    bottom: clamp(-18px, -1.8vw, -10px);
+    text-align: left;
+    font-family: $font-headline; font-weight: 600;
+    font-size: clamp(110px, 14.6vw, 281px);
+    line-height: clamp(150px, 19.5vw, 374px);
+    letter-spacing: 0;
+    color: rgba($color-watermark, .03);
+    white-space: nowrap; pointer-events: none; user-select: none;
+  }
+
+  /* Shadow band and right-aligned action preserved */
+  .shadow-band-wrap {
+    .shadow-band {
+      position: relative;
+      width: min(1224px, 100%);
+      height: auto;
+      top: -70px;
+      z-index: 1;
+    }
+
+    .btn-all-products {
+      right: max(0px, calc((100% - min(1224px, 92%)) / 2));
+      top: -41px;
+      transform: translateY(-10%);
+      background: $color-white;
+      box-shadow: $btn-shadow;
+      border-radius: 106px;
+      color: $color-copy;
+      padding-inline: 20px;
+      z-index: 6;
+    }
+  }
+}
+
+.radiology-side {
+  /* As the screen narrows, margin shrinks from 48px down to ~8px */
+  margin-top: clamp(8px, 2.8vw, 48px);
+}
+
+/* Icon sizing + exact gap from XD */
+.icon-20 { width: 20px; height: 20px; }
+.icon-15 { width: 15px; height: 15px; }
+.me-icon { margin-right: 5.74px; }  /* keep XD gap */
+
+/* Small screens: hide shadow, place the button under red CTA, and keep two columns tight */
+@media (max-width: 992px) {
+    .section-radiology {
+        .shadow-band-wrap .shadow-band { display: none; }
+        //.shadow-band-wrap .btn-all-products { display: none; } /* hide floating button */
+        .btn-all-products-inline { display: inline-flex !important; } /* show inline button */
+    }
+}
+/* Smallest devices: keep two columns but allow right column to compress a bit */
+@media (max-width: 420px) {
+  .section-radiology {
+    .shadow-band-wrap .shadow-band { display: none; }
+    .radiology-grid {
+      grid-template-columns: minmax(220px, 1fr) minmax(280px, 1fr);
+      column-gap: 16px;
+    }
+    .cta-stack .btn {
+      width: 60%;    /* give a touch more width so labels don't squeeze */
+    }
+  }
+  .radiology-side {
+    /* As the screen narrows, margin shrinks from 48px down to ~8px */
+    margin-top: clamp(4px, 2vw, 14px);
+  }
+}

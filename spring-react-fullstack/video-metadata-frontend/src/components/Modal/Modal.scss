@@ -1,0 +1,113 @@
+// 1) Overlay (scrim + centering)
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.6);
+  padding: 0 1rem;
+}
+
+// 2) Panel (window chrome + drop shadow)
+// ————————————————————————————————————————————————————————————
+.modal-panel {
+  width: 100%;
+  max-width: 32rem; /* same as max-w-lg */
+  background-color: #fff;
+  border-radius: 0.5rem;
+  box-shadow:
+          0 25px 50px rgba(0, 0, 0, 0.1),
+          0 10px 10px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+// ————————————————————————————————————————————————————————————
+// 3) Header (blue bar, white text, close icon)
+// ————————————————————————————————————————————————————————————
+.modal-header {
+  background-color: #0052cc;  /* your portal header blue */
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;      /* adjust as needed */
+  border-bottom: 2px solid #0041a8; /* slightly darker for separation */
+}
+
+.modal-title {
+  font-size: 1.125rem; /* 18px */
+  font-weight: 600;
+  margin: 0;
+}
+
+.modal-close-btn {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.8;
+  transition: opacity 0.15s;
+}
+.modal-close-btn:hover {
+  opacity: 1;
+}
+
+// ————————————————————————————————————————————————————————————
+// 4) Body (white, scrollable content area)
+// ————————————————————————————————————————————————————————————
+.modal-body {
+  padding: 1.5rem;      /* ample padding */
+  background-color: #fff;
+  flex: 1 1 auto;       /* allow scrolling if content overflows */
+  overflow-y: auto;
+}
+
+// ————————————————————————————————————————————————————————————
+// 5) Footer (light gray background, buttons right-aligned)
+// ————————————————————————————————————————————————————————————
+.modal-footer {
+  background-color: #f9fafb; /* Tailwind gray-50 equivalent */
+  border-top: 1px solid #e5e7eb; /* gray-200 */
+  padding: 1rem;                 /* uniform padding */
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+// Footer buttons
+.btn-modal-update {
+  background-color: #0052cc;
+  color: #fff;
+  border: none;
+  border-radius: 0.375rem;  /* rounded-md */
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.btn-modal-update:hover:not(:disabled) {
+  background-color: #003d99;
+}
+.btn-modal-update:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.btn-modal-cancel {
+  background: none;
+  border: none;
+  color: #0052cc;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+.btn-modal-cancel:hover {
+  color: #003d99;
+}

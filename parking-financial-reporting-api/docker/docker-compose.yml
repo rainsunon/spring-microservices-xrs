@@ -1,0 +1,176 @@
+version: "3.9"
+
+# Dev topology:
+# - localstack: emulates AWS S3 + SQS
+# - jobs-db: Postgres for job state + Spring Batch metadata
+# - reporting-api: async API (talks to SQS, S3, Postgres)
+# - reporting-worker: batch worker (consumes SQS, reads Snowflake*, writes S3, updates Postgres)
+#
+# * Snowflake is external; configure your test account creds via env or application.yml.
+#   In dev, you may stub or run integration tests that don’t hit Snowflake.
+
+services:
+  localstack:
+    image: localstack/localstack:3.9
+    container_name: localstack
+    environment:
+      - SERVICES=s3,sqs
+      - AWS_DEFAULT_REGION=us-east-1
+      - AWS_REGION=us-east-1
+      - DEBUG=0
+      # Speed up S3 MPU in dev
+      - S3_SKIP_SIGNATURE_VALIDATION=1
+      - S3_ENDPOINT_STRATEGY=path
+    ports:
+      - "4566:4566"           # Edge port
+      - "4571:4571"
+    healthcheck:
+      test: ["CMD", "bash", "-c", "awslocal s3 ls >/dev/null 2>&1 || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+      start_period: 5s
+    volumes:
+      - localstack_data:/var/lib/localstack
+      # Auto-init: create bucket + queue at container start
+      - ./localstack-init.sh:/etc/localstack/init/ready.d/10-init.sh:ro
+
+  jobs-db:
+    image: postgres:16-alpine
+    container_name: jobs-db
+    environment:
+      POSTGRES_DB: reporting
+      POSTGRES_USER: reporting
+      POSTGRES_PASSWORD: reporting
+      # For JDBC URL compatibility/clarity in logs (optional)
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --lc-collate=C --lc-ctype=C"
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U reporting -d reporting"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+      start_period: 5s
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      # Optionally place schema migrations here for instant local dev:
+      # - ./docker/db-init:/docker-entrypoint-initdb.d:ro
+
+  reporting-api:
+    # Use a prebuilt jar (recommended for stable dev):
+    #   ./gradlew :modules:reporting-api:bootJar
+    # and update the path below if needed.
+    image: eclipse-temurin:21-jre
+    container_name: reporting-api
+    working_dir: /app
+    command: ["java", "-jar", "/app/reporting-api.jar", "--spring.profiles.active=dev"]
+    volumes:
+      - ./modules/reporting-api/build/libs/:/app/:ro
+    environment:
+      # ---- Spring basics ----
+      - SERVER_PORT=8080
+      - SPRING_PROFILES_ACTIVE=dev
+
+      # ---- Postgres (jobs & batch metadata) ----
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://jobs-db:5432/reporting
+      - SPRING_DATASOURCE_USERNAME=reporting
+      - SPRING_DATASOURCE_PASSWORD=reporting
+
+      # ---- AWS (LocalStack endpoints) ----
+      - AWS_REGION=us-east-1
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
+      - AWS_S3_ENDPOINT=http://localstack:4566         # used by AwsConfig (endpointOverride)
+      - AWS_S3_BUCKET=parking-reports
+      - AWS_SQS_QUEUE_URL=http://localstack:4566/000000000000/reporting-jobs.fifo
+
+      # ---- API guards & presign ----
+      - PRESIGN_TTL_SECONDS=900
+      - EXPORT_MAX_RANGE_DAYS=31
+
+      # ---- Security (dev) ----
+      # In dev, you can point issuer to a mock or disable JWT in your dev profile.
+      # - SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI=http://keycloak:8080/realms/dev
+
+    ports:
+      - "8080:8080"
+    depends_on:
+      localstack:
+        condition: service_healthy
+      jobs-db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/actuator/health | grep -q '\"status\":\"UP\"'"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 15s
+
+  reporting-worker:
+    # Build jar:
+    #   ./gradlew :modules:reporting-worker:bootJar
+    image: eclipse-temurin:21-jre
+    container_name: reporting-worker
+    working_dir: /app
+    command: ["java", "-jar", "/app/reporting-worker.jar", "--spring.profiles.active=dev"]
+    volumes:
+      - ./modules/reporting-worker/build/libs/:/app/:ro
+    environment:
+      # ---- Spring basics ----
+      - SPRING_PROFILES_ACTIVE=dev
+
+      # ---- Postgres ----
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://jobs-db:5432/reporting
+      - SPRING_DATASOURCE_USERNAME=reporting
+      - SPRING_DATASOURCE_PASSWORD=reporting
+
+      # ---- AWS (LocalStack endpoints) ----
+      - AWS_REGION=us-east-1
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
+      - AWS_S3_ENDPOINT=http://localstack:4566
+      - AWS_S3_BUCKET=parking-reports
+      - AWS_SQS_QUEUE_URL=http://localstack:4566/000000000000/reporting-jobs.fifo
+
+      # ---- Worker SQS tuning ----
+      - SQS_VISIBILITYTIMEOUTSECONDS=600     # 10 minutes; listener extends while job runs
+      - SQS_EXTENDEVERYSECONDS=240           # extend visibility every 4 minutes
+      - SQS_POLL_FIXEDDELAYMILLIS=2000       # poll cadence
+
+      # ---- Export I/O ----
+      - EXPORT_BASEPREFIX=reports
+      - EXPORT_BUFFERSIZE=65536
+
+      # ---- Masking policies (examples) ----
+      - MASKING_DEFAULT=NONE
+      - MASKING_COLUMNS_EMAIL=EMAIL_PARTIAL
+      # add more as needed: MASKING_COLUMNS_PHONE=PHONE_PARTIAL etc.
+
+      # ---- Snowflake (external; set these to valid values if running real exports) ----
+      # - SNOWFLAKE_URL=jdbc:snowflake://<account>.snowflakecomputing.com
+      # - SNOWFLAKE_USER=REPORT_ROBOT
+      # - SNOWFLAKE_PASSWORD=...
+      # - SNOWFLAKE_ROLE=REPORTING_ROLE
+      # - SNOWFLAKE_WAREHOUSE=WH_XS
+      # - SNOWFLAKE_DATABASE=ANALYTICS
+      # - SNOWFLAKE_SCHEMA=PUBLIC
+
+    depends_on:
+      localstack:
+        condition: service_healthy
+      jobs-db:
+        condition: service_healthy
+      reporting-api:
+        condition: service_healthy
+    healthcheck:
+      # Worker exposes Actuator if enabled; otherwise this no-op returns success.
+      test: ["CMD-SHELL", "echo ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 5s
+
+volumes:
+  localstack_data:
+  pg_data:

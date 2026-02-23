@@ -1,0 +1,248 @@
+// Page‐specific styles for “Katalogi produktów”
+/*.katalog-filter {
+  .nav-link {
+    background-color: $body-bg;
+    color: $body-color;
+    font-weight: 600;
+    @media (min-width: $break-md) {
+      font-size: 1rem;
+    }
+    &.active {
+      background-color: $primary !important;
+      color: #fff !important;
+      position: relative;
+      &::after {
+        content: "";
+        position: absolute;
+        bottom: -0.25rem;
+        left: 50%;
+        transform: translateX(-50%);
+        display: block;
+        width: 2rem;
+        height: 0.25rem;
+        background-color: $primary;
+        border-radius: 0.125rem;
+      }
+    }
+  }
+}*/
+.katalog-header .badge {
+  border-radius: 9999px;      // pill shape
+  padding: 0.5rem 1.5rem;     // vertical 0.5rem, horizontal 1.5rem
+  font-weight: 600;
+  font-size: .85rem;
+  line-height: 1;
+}
+.katalog-grid {
+  &__row {
+    display: grid;
+    gap: 1.5rem; // 24 px gap both axes
+    grid-template-columns: repeat(auto-fill,
+                                minmax(260px, 1fr)                       // never <260 px, else stretch
+                            );
+  }
+  .katalog-card {
+    min-height: 220px;
+    min-width: 280px;
+    max-height: 200px;
+    max-width: 260px;
+    overflow: visible;
+    border: none;
+    border-radius: $border-radius-lg;
+    box-shadow: 0 0.25rem 0.5rem rgba(0,0,0,0.05);
+    background: #fff;
+    .row {
+      --bs-gutter-x: 32px;   // horiz gap 32 px
+      --bs-gutter-y: 40px;   // vert  gap 40 px
+    }
+    .card-body {
+      padding: 2rem 1rem;
+    }
+    &__icon {
+      width: 2rem;
+      height: auto;
+    }
+    &__text {
+      font-size: 0.95rem;
+      color: $body-color;
+      margin-bottom: 1rem;
+    }
+    &__btn {
+      font-size: 0.9rem;
+      border-radius: 2rem;
+      padding: 0.5rem 1rem;
+    }
+    &--wide {
+      @media (min-width: $break-lg) {
+        .card-body { flex-direction: row; }
+      }
+    }
+  }
+  /* ------------------------------------------------------------------
+   Wide katalog card: half image, half info
+------------------------------------------------------------------ */
+  /* --------------------------------------------------------------
+     Katalog tile: image left 50%, info right 50% (compact version)
+  -------------------------------------------------------------- */
+  .katalog-card-image {
+    position: relative;
+    min-height: 210px;
+    min-width: 580px;
+    max-height: 220px;
+    max-width: 600px;
+    width: 100%;           // always fill its grid column
+    flex: 0 0 100%;        // prevents flex shrink from cropping
+    overflow: visible;     // allow pill to protrude
+    display: flex;
+    flex-direction: row;
+    border-radius: $border-radius-lg;   // keeps outer corners
+    font-weight: 400;
+    /* — LEFT HALF — */
+    &__media {
+      flex: 0 0 50%;
+      height: 100%;
+      overflow: hidden;                 // masks image to radius
+      border-radius: $border-radius-lg 0 0 $border-radius-lg;   /* round TL & BL */
+      img { width: 100%; height: 100%; object-fit: cover; }
+      position: relative;
+      //left: -0.8rem;
+    }
+
+    /* — RIGHT HALF — */
+    &__info {
+      position: relative;
+      flex: 1 1 50%;
+      //padding: 1rem 1rem 3.5rem;        // extra bottom pad for pill overlap
+      padding-top: 0 !important;
+      top: -.7rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;              // center horizontally
+      justify-content: flex-start;      // stick to the top
+      text-align: center;
+      img.mb-3 {  // the PDF icon
+        margin-bottom: .5rem !important;    // was 1rem (mb-3) – pulls text up too
+      }
+    }
+
+    /* — DOWNLOAD PILL — */
+    &__btn {
+      position: absolute;
+      left: 50%;
+      bottom: -1.85rem;                 // 50 % of pill (≈2.5 rem tall)
+      transform: translateX(-50%);
+      padding: 0.45rem 1.5rem;
+      font-size: 1rem;
+      font-weight: 800;
+      box-shadow: 0 0.25rem 0.5rem rgba(0,0,0,0.05);
+      white-space: nowrap;              // prevent wrap
+      z-index: 2;                       // sit above neighbour cards
+      border: none;
+      border-radius: $border-radius-lg;
+    }
+  }
+}
+
+@media (min-width: 992px) {          /* lg breakpoint */
+  .katalog-card-image__btn {
+    bottom: -1.25rem;                /* overlap */
+  }
+}
+
+@media (max-width: 991.98px) {       /* mobile/tablet */
+  .katalog-card-image__btn {
+    position: static;                /* sits inside card */
+    margin-top: 1rem;                /* nice spacing */
+  }
+}
+
+/* ──────────────────────────────────────────────────────────
+   Katalog filter navbar
+─────────────────────────────────────────────────────────── */
+#katalogFilter {
+  position: relative;
+  padding-bottom: 1.25rem;              // leave space for red bar
+
+  /* full-width red baseline */
+  &::after {
+    //content: "";
+    //position: absolute;
+    //left: 0;
+    //right: 0;
+    //bottom: 0;
+    //height: 3px;
+    //background: $font-color-gray-60;               // red line
+    //opacity: .25;                       // subtle
+    //width: 100%;
+    content: "";
+    position: absolute;
+    /* 1 — let it cover the whole viewport */
+    width: 100vw;
+    height: 1px;
+    background: $font-color-gray-60;
+    opacity: .25;
+
+    /* 2 — centre it, ignoring container padding */
+    left: 50%;
+    transform: translateX(-50%);
+
+    bottom: 0;
+    pointer-events: none;   // safeguard: nothing clickable
+  }
+
+  /* pills container */
+  .katalog-filter {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0;
+    margin: 0;
+    gap: 2rem;                          // horizontal gap
+    justify-content: flex-start;
+  }
+
+  /* every pill */
+  .nav-link {
+    padding: .75rem 2.5rem;
+    border-radius: 9999px;
+    background: #fff;
+    font-weight: 600;
+    color: $body-color;
+    position: relative;
+    transition: background .2s;
+
+    &:hover { background: lighten($color-status-error, 45%); }
+
+    /* active (red) pill */
+    &.active {
+      background: $danger;
+      color: #fff;
+
+      /* under-pill red bar */
+      &::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: -21px;                  /* triangle height + 1 */
+        transform: translateX(-50%);
+        width: 50px;
+        height: 3px;
+        background: $danger;
+      }
+
+      /* red downward triangle */
+      &::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: -6px;                   /* triangle height */
+        transform: translateX(-50%);
+        width: 0;
+        height: 0;
+        border-left: 8px solid transparent;
+        border-right: 8px solid transparent;
+        border-top: 10px solid $danger;
+      }
+    }
+  }
+}

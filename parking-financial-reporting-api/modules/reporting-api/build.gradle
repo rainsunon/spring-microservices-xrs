@@ -1,0 +1,77 @@
+/*
+ * reporting-api
+ * - Public REST API, OAuth2 Resource Server
+ * - Job lifecycle + SQS enqueue
+ * - Presigned S3 download links
+ * - Owns Postgres Flyway migrations (auto-run in dev; CI via plugin task)
+ * Uses BOMs via Gradle platforms (no io.spring.dependency-management)
+ */
+
+plugins {
+    alias(libs.plugins.spring.boot)
+    alias(libs.plugins.spotless)
+    alias(libs.plugins.flyway)
+    id 'java'
+}
+
+dependencies {
+    // Import BOMs (order matters: Spring first)
+    implementation(platform(libs.springboot))
+    implementation(platform(libs.jackson))
+    implementation(platform(libs.opentelemetry))
+    implementation(platform(libs.testcontainers))
+    implementation(platform(libs.aws))
+
+    // Spring Boot starters (versions come from spring-boot-dependencies BOM)
+    implementation(libs.spring.boot.starter.web)
+    implementation(libs.spring.boot.starter.validation)
+    implementation(libs.spring.boot.starter.oauth2.resource.server)
+    implementation(libs.spring.boot.starter.actuator)
+    implementation(libs.spring.boot.starter.jdbc)
+    implementation(libs.spring.boot.starter.data.jpa)
+    implementation(libs.spring.boot.starter.cache)
+    implementation(libs.spring.boot.starter.data.redis)
+
+    // OpenAPI UI
+    implementation(libs.springdoc.webmvc.ui)
+
+    // Postgres driver (explicit version from catalog; can also be managed by Boot BOM)
+    runtimeOnly(libs.postgresql)
+
+    // Flyway core (version aligned by plugin or direct dep — fine either way)
+    implementation 'org.flywaydb:flyway-core'
+
+    // AWS SDK v2 (version via aws BOM)
+    implementation(libs.aws.s3)
+    implementation(libs.aws.sqs)
+    implementation(libs.aws.netty.nio.client)
+
+    // OpenTelemetry (via BOM)
+    implementation(libs.otel.otlp)
+
+    // Testing
+    testImplementation(libs.spring.boot.starter.test)
+    testImplementation(libs.tcjunit)
+    testImplementation(libs.tcpostgresql)
+    testImplementation(libs.tclocalstack)
+}
+
+/*
+ * Copy Postgres migrations from /sql/postgres/ddl into classpath for Spring Boot auto-migrate in dev.
+ */
+tasks.register('copyPostgresMigrations', Copy) {
+    from("$rootDir/sql/postgres/ddl")
+    into("$projectDir/src/main/resources/db/migration/postgres")
+}
+tasks.named('processResources') { dependsOn 'copyPostgresMigrations' }
+
+/*
+ * CI/Stage/Prod: run explicit Flyway task instead of on-startup, if desired:
+ *   ./gradlew :reporting-api:flywayMigrate \
+ *     -Dflyway.url=jdbc:postgresql://... \
+ *     -Dflyway.user=... -Dflyway.password=...
+ */
+flyway {
+    locations = ["filesystem:$rootDir/sql/postgres/ddl"]
+    connectRetries = 10
+}
